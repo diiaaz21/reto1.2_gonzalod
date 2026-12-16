@@ -2,6 +2,18 @@ import biblioteca.Biblioteca;
 import biblioteca.Libro;
 
 public class BibliotecaTest {
+        private static void pruebasPrestamos() {
+        Biblioteca b = new Biblioteca();
+        Libro x = b.agregar("Libro X", "Autor X");
+        comprobar(!b.devolver(x.id()), "No devolver un libro que no está prestado");
+        comprobar(b.prestar(x.id(), "Ana"), "Préstamo a Ana");
+        comprobar(!b.prestar(x.id(), "Luis"), "Libro prestado no disponible para otro usuario");
+        comprobar(b.devolver(x.id()), "Devolución tras el préstamo");
+        comprobar(b.prestar(x.id(), "Luis"), "Préstamo a Luis tras la devolución");
+        comprobar(!b.eliminar(x.id()), "No eliminar un libro prestado");
+        comprobar(b.devolver(x.id()) && b.eliminar(x.id()) && b.listar().isEmpty(),
+                "Devolver y eliminar deja el catálogo vacío");
+    }
     private static int pruebas = 0;
         private static void pruebasAlta() {
         Biblioteca b = new Biblioteca();
@@ -40,5 +52,7 @@ public class BibliotecaTest {
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
         System.out.println(pruebas + " pruebas superadas.");
         System.out.println(pruebas + "pruebas alta");
+         pruebasAlta();
+                pruebasPrestamos();
     }
 }
