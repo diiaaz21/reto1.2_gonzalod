@@ -27,3 +27,16 @@ Guardar el historial de préstamos de cada libro (quién lo cogió, cuándo y cu
 | `src/main/java/biblioteca/Main.java` | Nueva opción de menú |
 | `tests/BibliotecaTest.java` | Pruebas del historial (Issue 6) |
 | `README.md` | Enlace a este documento |
+## Casos de uso
+| Nº | Caso | Entrada | Resultado esperado |
+|----|------|---------|--------------------|
+| 1 | Préstamo genera registro | Prestar un libro a "Ana" | El historial tiene 1 registro con "Ana" y fecha de préstamo |
+| 2 | Devolución completa el registro | Devolver ese libro | El registro tiene fecha de devolución |
+| 3 | Varios préstamos | Prestar, devolver y prestar a "Luis" | El historial tiene 2 registros, en orden |
+| 4 | Libro nunca prestado | Consultar un libro nuevo | Historial vacío |
+| 5 | ID inexistente | Consultar el ID 999 | Se rechaza con un error claro |
+| 6 | Préstamo rechazado | Prestar un libro ya prestado | No se añade ningún registro |
+
+## Fuera de alcance
+- Guardar el historial en un archivo entre ejecuciones.
+- Estadísticas o informes sobre los préstamos.
