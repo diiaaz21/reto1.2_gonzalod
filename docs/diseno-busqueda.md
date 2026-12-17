@@ -39,3 +39,23 @@ En `Main` se añade la opción de menú "Buscar libro", que pide el texto, llama
 
 ## Fuera de alcance
 - Filtros combinados, ordenación de resultados y búsqueda por ISBN o año.
+## Archivos afectados
+| Archivo | Cambio |
+|---------|--------|
+| `src/main/java/biblioteca/Biblioteca.java` | Nuevo método de búsqueda |
+| `src/main/java/biblioteca/Main.java` | Nueva opción de menú |
+| `tests/BibliotecaTest.java` | Pruebas de la búsqueda (Issue 3) |
+| `README.md` | Enlace a este documento |
+
+## Casos de uso
+| Nº | Caso | Entrada | Resultado esperado |
+|----|------|---------|--------------------|
+| 1 | Título completo | "Libro A" | Devuelve "Libro A" |
+| 2 | Texto parcial | "libro" | Devuelve todos los libros cuyo título lo contiene |
+| 3 | Por autor | "Autor B" | Devuelve los libros de ese autor |
+| 4 | Mayúsculas y minúsculas | "LIBRO a" | Mismo resultado que "Libro A" |
+| 5 | Sin coincidencias | "zzz" | Lista vacía, sin error |
+| 6 | Texto vacío | "" o "   " | Se lanza `IllegalArgumentException` |
+
+## Fuera de alcance
+- Filtros combinados, ordenación de resultados y búsqueda por ISBN o año
