@@ -40,6 +40,25 @@ public class Biblioteca {
         libros.remove(id);
         return true;
     }
+        public List<Libro> buscar(String texto) {
+        if (texto == null || texto.isBlank()) {
+            throw new IllegalArgumentException("El texto de búsqueda no puede estar vacío");
+        }
+        String t = texto.toLowerCase();
+        List<Libro> resultado = new ArrayList<>();
+        for (Libro l : listar()) {
+            if (l.titulo().toLowerCase().contains(t) || l.autor().toLowerCase().contains(t)) {
+                resultado.add(l);
+            }
+        }
+        return resultado;
+    }
+     private static String validar(String texto) {
+        if (texto == null || texto.isBlank()) {
+            throw new IllegalArgumentException("El texto no puede estar vacío.");
+        }
+        return texto.strip();
+    }
 
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
