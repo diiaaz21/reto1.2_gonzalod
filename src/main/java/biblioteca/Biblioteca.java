@@ -53,6 +53,12 @@ public class Biblioteca {
         }
         return resultado;
     }
+     private static String validar(String texto) {
+        if (texto == null || texto.isBlank()) {
+            throw new IllegalArgumentException("El texto no puede estar vacío.");
+        }
+        return texto.strip();
+    }
 
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
