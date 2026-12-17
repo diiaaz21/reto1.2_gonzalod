@@ -2,7 +2,31 @@ import biblioteca.Biblioteca;
 import biblioteca.Libro;
 
 public class BibliotecaTest {
+        private static void pruebasPrestamos() {
+        Biblioteca b = new Biblioteca();
+        Libro x = b.agregar("Libro X", "Autor X");
+        comprobar(!b.devolver(x.id()), "No devolver un libro que no está prestado");
+        comprobar(b.prestar(x.id(), "Ana"), "Préstamo a Ana");
+        comprobar(!b.prestar(x.id(), "Luis"), "Libro prestado no disponible para otro usuario");
+        comprobar(b.devolver(x.id()), "Devolución tras el préstamo");
+        comprobar(b.prestar(x.id(), "Luis"), "Préstamo a Luis tras la devolución");
+        comprobar(!b.eliminar(x.id()), "No eliminar un libro prestado");
+        comprobar(b.devolver(x.id()) && b.eliminar(x.id()) && b.listar().isEmpty(),
+                "Devolver y eliminar deja el catálogo vacío");
+    }
     private static int pruebas = 0;
+        private static void pruebasAlta() {
+        Biblioteca b = new Biblioteca();
+        comprobar(b.listar().isEmpty(), "Catálogo vacío al inicio");
+        b.agregar("Libro 1", "Autor 1");
+        b.agregar("Libro 2", "Autor 2");
+        Libro tercero = b.agregar("Libro 3", "Autor 3");
+        comprobar(b.listar().size() == 3, "Alta de tres libros");
+        comprobar(tercero.disponible(), "Libro nuevo disponible");
+        boolean vacio = false;
+        try { b.agregar("", "Autor"); } catch (IllegalArgumentException ex) { vacio = true; }
+        comprobar(vacio && b.listar().size() == 3, "Rechazar título vacío sin añadirlo");
+    }
 
     private static void comprobar(boolean condicion, String nombre) {
         if (!condicion) throw new AssertionError(nombre);
@@ -27,6 +51,6 @@ public class BibliotecaTest {
         try { b.agregar(" ", "Autor"); } catch (IllegalArgumentException ex) { invalido = true; }
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
         System.out.println(pruebas + " pruebas superadas.");
-        System.out.println(pruebas + " pruebas superadas.");
+ develop
     }
 }
